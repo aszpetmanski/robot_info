@@ -216,6 +216,7 @@ add_executable(agv_robot_info_node
   src/agv_robot_info_main.cpp
   src/robot_info_class.cpp
   src/agv_robot_info_class.cpp
+  src/hydraulic_system_monitor.cpp
   )
 
 target_link_libraries(agv_robot_info_node ${catkin_LIBRARIES})
