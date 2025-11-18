@@ -3,7 +3,6 @@
 #include <robotinfo_msgs/RobotInfo10Fields.h>
 #include <ros/ros.h>
 #include <string>
-// #include <std_srvs/SetBool.h>
 
 class RobotInfo {
 
@@ -13,6 +12,8 @@ public:
             std::string serial_number, std::string ip_address,
             std::string firmware_version);
 
+  virtual void publish_data();
+
 protected:
   ros::NodeHandle node_handle;
 
@@ -21,16 +22,7 @@ protected:
   std::string ip_address;
   std::string firmware_version;
 
-  virtual void publish_data();
-
-  //   void init_config_output_srv();
-  //   bool output_enabled = false;
-
-private:
   void init_robot_info_publisher();
   ros::Publisher robot_info_publisher;
   std::string robot_info_topic = "/robot_info";
-  //   ros::ServiceServer config_output_srv;
-  //   bool ConfigOutputCallback(std_srvs::SetBoolRequest &req,
-  //                             std_srvs::SetBoolResponse &response);
 };

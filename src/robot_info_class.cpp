@@ -1,5 +1,3 @@
-// #include "robot_manager_inheritance/mobile_robot_robot_manager.h"
-// #include "robot_manager_inheritance/base_robot_manager.h"
 #include "robot_info/robot_info_class.h"
 #include <robotinfo_msgs/RobotInfo10Fields.h>
 #include <ros/ros.h>
@@ -7,7 +5,7 @@
 RobotInfo::RobotInfo(ros::NodeHandle *node_handle,
                      std::string robot_description, std::string serial_number,
                      std::string ip_address, std::string firmware_version) {
-  // assign NodeHandle to nh variable from parent class
+
   this->node_handle = *node_handle;
 
   this->robot_description = robot_description;
@@ -30,10 +28,10 @@ void RobotInfo::publish_data() {
 
   robotinfo_msgs::RobotInfo10Fields msg;
 
-  msg.data_field_01 = this->robot_description;
-  msg.data_field_02 = this->serial_number;
-  msg.data_field_03 = this->ip_address;
-  msg.data_field_04 = this->firmware_version;
+  msg.data_field_01 = "robot_description: " + this->robot_description;
+  msg.data_field_02 = "serial_number: " + this->serial_number;
+  msg.data_field_03 = "ip_address: " + this->ip_address;
+  msg.data_field_04 = "firmware_version: " + this->firmware_version;
 
   robot_info_publisher.publish(msg);
 }
